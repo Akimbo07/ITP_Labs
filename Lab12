@@ -1,0 +1,21 @@
+import java.io.*;
+
+public class FileCopy {
+    public static void main(String[] args) {
+        try (BufferedReader br = new BufferedReader(new FileReader("input.txt"));
+             BufferedWriter bw = new BufferedWriter(new FileWriter("output.txt"))) {
+             
+            String line;
+            while ((line = br.readLine()) != null) {
+                bw.write(line);
+                bw.newLine();
+            }
+            System.out.println("File copied successfully.");
+            
+        } catch (FileNotFoundException e) {
+            System.err.println("Error: input.txt does not exist.");
+        } catch (IOException e) {
+            System.err.println("Error: No write permission for output.txt or other I/O error.");
+        }
+    }
+}
